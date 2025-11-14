@@ -116,13 +116,25 @@ public class SurfaceTextureRenderer extends EglRenderer {
     this.producer = producer;
     this.producer.setCallback(
             new TextureRegistry.SurfaceProducer.Callback() {
+              // @Override
+              // public void onSurfaceAvailable() {
+              //  Do surface initialization here, and draw the current frame.
+              // }
+
+              // @Override
+              // public void onSurfaceCleanup() {
+              //  surfaceDestroyed();
+              // }
+
               @Override
-              public void onSurfaceAvailable() {
-                // Do surface initialization here, and draw the current frame.
+              public void onSurfaceCreated() {
+                // 类似 onSurfaceAvailable 的处理
+                // onSurfaceAvailable();
               }
 
               @Override
-              public void onSurfaceCleanup() {
+              public void onSurfaceDestroyed() {
+                // 根据接口语义处理 surface 销毁
                 surfaceDestroyed();
               }
             }

@@ -5,6 +5,11 @@ import 'package:webrtc_interface/webrtc_interface.dart' as rtc;
 import '../flutter_webrtc.dart';
 import 'native/media_recorder_impl.dart' show MediaRecorderNative;
 
+// 添加兼容，当 SDK 没有 kIsWasm 时定义一个假的
+// 防止 analyzer 报错
+// ignore_for_file: constant_identifier_names
+const bool kIsWasm = bool.fromEnvironment('dart.tool.isWasm', defaultValue: false);
+
 class MediaRecorder extends rtc.MediaRecorder {
   MediaRecorder({
     String? albumName,
